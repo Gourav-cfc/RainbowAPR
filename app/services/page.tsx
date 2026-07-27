@@ -36,8 +36,7 @@ const services = [
       "Healthcare Support Workforce",
       "Project-Based Hiring",
     ],
-    color: "from-blue-500 to-cyan-500",
-    lightColor: "from-blue-100 to-cyan-100",
+    iconBg: "bg-blue-50 border-blue-100",
     iconColor: "text-blue-600",
   },
   {
@@ -53,8 +52,7 @@ const services = [
       "Website Promotion",
       "Lead Generation",
     ],
-    color: "from-yellow-500 to-orange-500",
-    lightColor: "from-yellow-100 to-orange-100",
+    iconBg: "bg-orange-50 border-orange-100",
     iconColor: "text-orange-600",
   },
   {
@@ -70,9 +68,8 @@ const services = [
       "Content Creation",
       "Email Marketing",
     ],
-    color: "from-green-500 to-emerald-500",
-    lightColor: "from-green-100 to-emerald-100",
-    iconColor: "text-green-600",
+    iconBg: "bg-emerald-50 border-emerald-100",
+    iconColor: "text-emerald-600",
   },
   {
     icon: HeartPulse,
@@ -87,9 +84,8 @@ const services = [
       "Patient Assistance Programs",
       "Healthcare Staffing",
     ],
-    color: "from-red-500 to-pink-500",
-    lightColor: "from-red-100 to-pink-100",
-    iconColor: "text-red-600",
+    iconBg: "bg-rose-50 border-rose-100",
+    iconColor: "text-rose-600",
   },
   {
     icon: Lightbulb,
@@ -104,8 +100,7 @@ const services = [
       "Communication Skills",
       "Entrepreneurship Awareness",
     ],
-    color: "from-purple-500 to-indigo-500",
-    lightColor: "from-purple-100 to-indigo-100",
+    iconBg: "bg-purple-50 border-purple-100",
     iconColor: "text-purple-600",
   },
   {
@@ -121,9 +116,8 @@ const services = [
       "Digital Communication Tools",
       "Institutional Automation",
     ],
-    color: "from-sky-500 to-blue-600",
-    lightColor: "from-sky-100 to-blue-100",
-    iconColor: "text-sky-600",
+    iconBg: "bg-indigo-50 border-indigo-100",
+    iconColor: "text-indigo-600",
   },
   {
     icon: Building2,
@@ -138,9 +132,8 @@ const services = [
       "Digital Transformation",
       "Community Outreach",
     ],
-    color: "from-orange-500 to-red-500",
-    lightColor: "from-orange-100 to-red-100",
-    iconColor: "text-orange-600",
+    iconBg: "bg-pink-50 border-pink-100",
+    iconColor: "text-pink-600",
   },
   {
     icon: Rocket,
@@ -155,8 +148,7 @@ const services = [
       "Digital Business Development",
       "Service Expansion Planning",
     ],
-    color: "from-teal-500 to-green-500",
-    lightColor: "from-teal-100 to-green-100",
+    iconBg: "bg-teal-50 border-teal-100",
     iconColor: "text-teal-600",
   },
 ];
@@ -174,23 +166,24 @@ export default function ServicesPage() {
   return (
     <>
     <Navbar/>
-    <div className="min-h-screen bg-gradient-to-br from-slate-50 via-white to-blue-50 pt-20">
+    <div className="min-h-screen bg-slate-50 pt-20">
+      
       {/* Hero Section */}
       <section className="relative overflow-hidden py-16">
         <div className="absolute inset-0 overflow-hidden pointer-events-none">
-          <div className="absolute top-20 right-10 w-80 h-80 rounded-full bg-purple-200/30 blur-3xl" />
-          <div className="absolute bottom-10 left-10 w-80 h-80 rounded-full bg-blue-200/30 blur-3xl" />
+          <div className="absolute top-20 right-10 w-80 h-80 rounded-full bg-indigo-200/40 blur-[100px]" />
+          <div className="absolute bottom-10 left-10 w-80 h-80 rounded-full bg-purple-200/40 blur-[100px]" />
         </div>
 
         <div className="relative mx-auto max-w-7xl px-6 text-center">
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ opacity: 0, y: 15 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5 }}
-            className="inline-flex items-center gap-2 rounded-full bg-purple-100 px-4 py-1.5"
+            className="inline-flex items-center gap-2 rounded-full border border-indigo-200 bg-indigo-50/80 backdrop-blur-md px-4 py-1.5 shadow-sm shadow-indigo-100"
           >
-            <Sparkles className="h-3.5 w-3.5 text-purple-600" />
-            <span className="text-xs font-semibold uppercase tracking-wider text-purple-700">
+            <Sparkles className="h-4 w-4 text-indigo-600 animate-pulse" />
+            <span className="text-xs font-bold uppercase tracking-wider text-indigo-700">
               What We Offer
             </span>
           </motion.div>
@@ -199,10 +192,10 @@ export default function ServicesPage() {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.1, duration: 0.5 }}
-            className="mt-5 text-4xl font-extrabold text-slate-900 md:text-5xl"
+            className="mt-6 text-4xl font-extrabold text-slate-900 md:text-5xl tracking-tight"
           >
             Complete Business Support
-            <span className="block bg-gradient-to-r from-purple-600 via-blue-600 to-cyan-600 bg-clip-text text-transparent">
+            <span className="block mt-2 bg-gradient-to-r from-indigo-600 via-purple-600 to-pink-600 bg-clip-text text-transparent">
               Under One Platform
             </span>
           </motion.h1>
@@ -211,7 +204,7 @@ export default function ServicesPage() {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.2, duration: 0.5 }}
-            className="mx-auto mt-4 max-w-2xl text-slate-600"
+            className="mx-auto mt-6 max-w-2xl text-slate-600 text-lg"
           >
             We provide integrated professional services for institutions, businesses,
             healthcare organizations, NGOs, and development projects across India.
@@ -220,56 +213,58 @@ export default function ServicesPage() {
       </section>
 
       {/* Services List */}
-      <section className="relative mx-auto max-w-7xl px-6 pb-16">
-        <div className="space-y-12">
+      <section className="relative mx-auto max-w-7xl px-6 pb-20">
+        <div className="space-y-8">
           {services.map((service, index) => (
             <motion.div
               key={service.title}
               initial={{ opacity: 0, y: 30 }}
               whileInView={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5, delay: index * 0.1 }}
-              viewport={{ once: true }}
-              className="overflow-hidden rounded-2xl bg-white shadow-lg border border-slate-200"
+              viewport={{ once: true, margin: "-50px" }}
+              className="overflow-hidden rounded-2xl bg-white shadow-sm hover:shadow-md transition-shadow duration-300 border border-slate-200"
             >
               <div className="grid md:grid-cols-3">
                 {/* Left - Icon & Title */}
-                <div className={`bg-gradient-to-br ${service.lightColor} p-8 md:p-10`}>
-                  <div className={`mb-4 flex h-16 w-16 items-center justify-center rounded-2xl bg-gradient-to-br ${service.color} shadow-lg`}>
-                    <service.icon size={32} className="text-white" />
+                <div className="bg-slate-50/80 border-r border-slate-100 p-8 md:p-10">
+                  <div className={`mb-6 flex h-16 w-16 items-center justify-center rounded-2xl border ${service.iconBg} shadow-sm`}>
+                    <service.icon size={28} className={service.iconColor} />
                   </div>
-                  <h2 className="text-2xl font-bold text-slate-800">{service.title}</h2>
-                  <p className="mt-2 text-slate-600">{service.shortDesc}</p>
-                  <div className="mt-6 hidden md:block">
+                  <h2 className="text-2xl font-bold text-slate-900">{service.title}</h2>
+                  <p className="mt-3 text-slate-500 text-sm font-medium">{service.shortDesc}</p>
+                  <div className="mt-8 hidden md:block">
                     <Link
                       href="/contact"
-                      className="inline-flex items-center gap-2 text-sm font-semibold text-blue-600 hover:text-blue-700"
+                      className="inline-flex items-center gap-2 rounded-full border border-slate-300 bg-white px-5 py-2.5 text-sm font-semibold text-slate-700 hover:text-slate-900 hover:bg-slate-50 transition-all shadow-sm group"
                     >
                       Get This Service
-                      <ArrowRight size={14} />
+                      <ArrowRight size={16} className="transition-transform group-hover:translate-x-1" />
                     </Link>
                   </div>
                 </div>
 
                 {/* Right - Description & Features */}
-                <div className="col-span-2 p-8 md:p-10">
-                  <p className="text-slate-600 leading-relaxed">
+                <div className="col-span-2 p-8 md:p-10 bg-white">
+                  <p className="text-slate-600 leading-relaxed text-base">
                     {service.description}
                   </p>
-                  <div className="mt-6 grid grid-cols-1 gap-3 sm:grid-cols-2">
+                  <div className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2">
                     {service.features.map((feature, idx) => (
-                      <div key={idx} className="flex items-center gap-2">
-                        <CheckCircle size={16} className="text-green-500" />
-                        <span className="text-sm text-slate-600">{feature}</span>
+                      <div key={idx} className="flex items-center gap-3">
+                        <div className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-emerald-50 border border-emerald-100">
+                          <CheckCircle size={14} className="text-emerald-600" />
+                        </div>
+                        <span className="text-sm font-medium text-slate-700">{feature}</span>
                       </div>
                     ))}
                   </div>
-                  <div className="mt-6 md:hidden">
+                  <div className="mt-8 md:hidden">
                     <Link
                       href="/contact"
-                      className="inline-flex items-center gap-2 rounded-lg bg-gradient-to-r from-purple-600 to-blue-600 px-4 py-2 text-sm font-semibold text-white"
+                      className="inline-flex w-full justify-center items-center gap-2 rounded-full border border-slate-300 bg-white px-5 py-2.5 text-sm font-semibold text-slate-700 hover:bg-slate-50 transition-all shadow-sm"
                     >
                       Get This Service
-                      <ArrowRight size={14} />
+                      <ArrowRight size={16} />
                     </Link>
                   </div>
                 </div>
@@ -280,24 +275,24 @@ export default function ServicesPage() {
       </section>
 
       {/* Why Choose Us Section */}
-      <section className="relative bg-white py-16">
+      <section className="relative bg-white py-20 border-t border-slate-200">
         <div className="mx-auto max-w-7xl px-6">
-          <div className="mb-10 text-center">
-            <div className="inline-flex items-center gap-2 rounded-full bg-blue-100 px-4 py-1.5">
-              <ShieldCheck className="h-3.5 w-3.5 text-blue-600" />
-              <span className="text-xs font-semibold uppercase tracking-wider text-blue-700">
+          <div className="mb-12 text-center">
+            <div className="inline-flex items-center gap-2 rounded-full border border-indigo-200 bg-indigo-50 px-4 py-1.5 shadow-sm">
+              <ShieldCheck className="h-4 w-4 text-indigo-600" />
+              <span className="text-xs font-bold uppercase tracking-wider text-indigo-700">
                 Why Choose Us
               </span>
             </div>
-            <h2 className="mt-4 text-3xl font-bold text-slate-900">
+            <h2 className="mt-6 text-3xl font-extrabold text-slate-900 tracking-tight">
               Why Choose RAINBOWAPR?
             </h2>
-            <p className="mt-2 text-slate-500">
-              We combine expertise, technology, and ethical practices to deliver exceptional value
+            <p className="mt-4 text-slate-600 max-w-2xl mx-auto">
+              We combine expertise, technology, and ethical practices to deliver exceptional value and reliable business support.
             </p>
           </div>
 
-          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {whyChooseUs.map((item, index) => (
               <motion.div
                 key={item.text}
@@ -305,12 +300,12 @@ export default function ServicesPage() {
                 whileInView={{ opacity: 1, y: 0 }}
                 transition={{ delay: index * 0.1, duration: 0.4 }}
                 viewport={{ once: true }}
-                className="flex items-center gap-3 rounded-xl border border-slate-200 bg-white p-4 shadow-sm"
+                className="flex items-center gap-4 rounded-xl border border-slate-200 bg-slate-50/50 p-5 shadow-sm hover:shadow-md hover:bg-white transition-all"
               >
-                <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-green-100">
-                  <item.icon size={18} className="text-green-600" />
+                <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-lg bg-indigo-50 border border-indigo-100">
+                  <item.icon size={20} className="text-indigo-600" />
                 </div>
-                <span className="font-medium text-slate-700">{item.text}</span>
+                <span className="font-semibold text-slate-800">{item.text}</span>
               </motion.div>
             ))}
           </div>
@@ -318,40 +313,50 @@ export default function ServicesPage() {
       </section>
 
       {/* CTA Section */}
-      <section className="relative py-16">
+      <section className="relative py-20 bg-slate-50">
         <div className="mx-auto max-w-7xl px-6">
-          <div className="overflow-hidden rounded-2xl bg-gradient-to-r from-purple-600 to-blue-600 p-8 text-center text-white md:p-12">
-            <h2 className="text-2xl font-bold md:text-3xl">
-              Ready to Transform Your Organization?
-            </h2>
-            <p className="mx-auto mt-2 max-w-lg text-white/80">
-              Let&apos;s discuss how our services can help your business grow.
-            </p>
-            <div className="mt-6 flex flex-wrap items-center justify-center gap-4">
-              <Link
-                href="/contact"
-                className="inline-flex items-center gap-2 rounded-full bg-white px-6 py-2.5 font-semibold text-purple-600 transition-all hover:shadow-lg"
-              >
-                Contact Us
-                <ArrowRight size={16} />
-              </Link>
-              <Link
-                href="/get-quote"
-                className="inline-flex items-center gap-2 rounded-full border-2 border-white/30 bg-white/10 px-6 py-2.5 font-semibold text-white transition-all hover:bg-white/20"
-              >
-                Get a Quote
-              </Link>
-            </div>
-            <div className="mt-6 flex items-center justify-center gap-4 text-sm text-white/70">
-              <div className="flex items-center gap-1">
-                <Clock size={14} />
-                <span>Quick Response</span>
+          <div className="relative overflow-hidden rounded-3xl bg-gradient-to-r from-indigo-600 via-purple-600 to-pink-600 p-10 text-center text-white shadow-xl md:p-16">
+            
+            {/* Background graphic elements */}
+            <div className="absolute top-0 right-0 -mt-10 -mr-10 h-40 w-40 rounded-full bg-white/10 blur-2xl" />
+            <div className="absolute bottom-0 left-0 -mb-10 -ml-10 h-40 w-40 rounded-full bg-white/10 blur-2xl" />
+            
+            <div className="relative z-10">
+              <h2 className="text-3xl font-extrabold tracking-tight md:text-4xl">
+                Ready to Transform Your Organization?
+              </h2>
+              <p className="mx-auto mt-4 max-w-xl text-indigo-100 text-lg">
+                Let&apos;s discuss how our tailored services can help your business streamline operations and grow.
+              </p>
+              
+              <div className="mt-8 flex flex-wrap items-center justify-center gap-4">
+                <Link
+                  href="/contact"
+                  className="group inline-flex items-center gap-2 rounded-full bg-white px-8 py-3.5 font-bold text-indigo-600 shadow-lg hover:shadow-xl hover:scale-105 transition-all"
+                >
+                  Contact Us
+                  <ArrowRight size={18} className="transition-transform group-hover:translate-x-1" />
+                </Link>
+                <Link
+                  href="/get-quote"
+                  className="inline-flex items-center gap-2 rounded-full border border-white/40 bg-white/10 px-8 py-3.5 font-bold text-white backdrop-blur-sm hover:bg-white/20 transition-all"
+                >
+                  Get a Quote
+                </Link>
               </div>
-              <div className="flex items-center gap-1">
-                <ShieldCheck size={14} />
-                <span>Quality Assured</span>
+              
+              <div className="mt-8 flex items-center justify-center gap-6 text-sm font-medium text-indigo-100">
+                <div className="flex items-center gap-1.5">
+                  <Clock size={16} />
+                  <span>Quick Response</span>
+                </div>
+                <div className="flex items-center gap-1.5">
+                  <ShieldCheck size={16} />
+                  <span>Quality Assured</span>
+                </div>
               </div>
             </div>
+            
           </div>
         </div>
       </section>

@@ -2,6 +2,7 @@
 
 import { motion } from "framer-motion";
 import Image from "next/image";
+import Link from "next/link";
 import {
   Users,
   GraduationCap,
@@ -12,240 +13,178 @@ import {
   Building2,
   Rocket,
   ArrowRight,
+  Sparkles,
 } from "lucide-react";
 
-const services = [
-  {
-    icon: Users,
-    title: "Manpower Solutions",
-    description: "Professional staffing, recruitment and workforce support for institutions, hospitals, NGOs and businesses.",
-    color: "from-blue-500 to-cyan-500",
-    lightColor: "from-blue-100 to-cyan-100",
-    image: "/images/manpower.webp",
-    imageAlt: "Manpower Solutions",
-  },
-  {
-    icon: GraduationCap,
-    title: "Educational Support",
-    description: "Admission promotion, student counseling, institutional branding and educational lead generation.",
-    color: "from-yellow-500 to-orange-500",
-    lightColor: "from-yellow-100 to-orange-100",
-    image: "/images/education.webp",
-    imageAlt: "Educational Support",
-  },
-  {
-    icon: TrendingUp,
-    title: "Digital Marketing",
-    description: "SEO, social media marketing, Google Ads, content creation and online brand promotion.",
-    color: "from-green-500 to-emerald-500",
-    lightColor: "from-green-100 to-emerald-100",
-    image: "/images/digital-marketing.jpg",
-    imageAlt: "Digital Marketing",
-  },
-  {
-    icon: HeartPulse,
-    title: "Healthcare Support",
-    description: "Healthcare staffing, patient support, awareness campaigns and hospital operational assistance.",
-    color: "from-red-500 to-pink-500",
-    lightColor: "from-red-100 to-pink-100",
-    image: "/images/healthcare.jpg",
-    imageAlt: "Healthcare Support",
-  },
-  {
-    icon: Lightbulb,
-    title: "Skill Development",
-    description: "Training programs for computer literacy, communication skills, office administration and employability.",
-    color: "from-purple-500 to-indigo-500",
-    lightColor: "from-purple-100 to-indigo-100",
-    image: "/images/skill-development.jpg",
-    imageAlt: "Skill Development",
-  },
-  {
-    icon: MonitorCog,
-    title: "Technology Solutions",
-    description: "Website development, CRM support, lead management systems, automation and digital tools.",
-    color: "from-sky-500 to-blue-600",
-    lightColor: "from-sky-100 to-blue-100",
-    image: "/images/technology.jpg",
-    imageAlt: "Technology Solutions",
-  },
-  {
-    icon: Building2,
-    title: "Institutional Development",
-    description: "Branding, promotional strategy, operational planning, student engagement and digital transformation.",
-    color: "from-orange-500 to-red-500",
-    lightColor: "from-orange-100 to-red-100",
-    image: "/images/institutional.png",
-    imageAlt: "Institutional Development",
-  },
-  {
-    icon: Rocket,
-    title: "Business Consulting",
-    description: "Startup guidance, marketing strategy, business planning, service expansion and growth consulting.",
-    color: "from-teal-500 to-green-500",
-    lightColor: "from-teal-100 to-green-100",
-    image: "/images/consulting.jpg",
-    imageAlt: "Business Consulting",
-  },
-];
-const floatingElements = [
-  { duration: 4.2, delay: 0.5 },
-  { duration: 5.8, delay: 1.2 },
-  { duration: 6.4, delay: 0.8 },
-  { duration: 4.9, delay: 2.1 },
-  { duration: 7.1, delay: 1.5 },
-];
 export default function ServicesSection() {
+  const services = [
+    {
+      icon: Users,
+      title: "Manpower Solutions",
+      description: "Recruitment, permanent & temporary staffing, and operational workforce support for corporates, hospitals, and NGOs.",
+      accent: "from-blue-500 to-indigo-500",
+      glowColor: "rgba(59, 130, 246, 0.15)",
+      imageColor: "from-blue-50 to-indigo-100",
+    },
+    {
+      icon: GraduationCap,
+      title: "Educational Support",
+      description: "Admission marketing, student counseling, institutional digital branding, and promotional lead generation pipelines.",
+      accent: "from-purple-500 to-pink-500",
+      glowColor: "rgba(168, 85, 247, 0.15)",
+      imageColor: "from-purple-950 to-pink-950",
+    },
+    {
+      icon: TrendingUp,
+      title: "Digital Marketing",
+      description: "Enterprise-grade SEO, content marketing, search ads, social media management, and online lead acquisition.",
+      accent: "from-pink-500 to-rose-500",
+      glowColor: "rgba(236, 72, 153, 0.15)",
+      imageColor: "from-pink-950 to-rose-950",
+    },
+    {
+      icon: HeartPulse,
+      title: "Healthcare Support",
+      description: "Specialized clinical staffing, nurse recruitment, healthcare operational support, and awareness initiatives.",
+      accent: "from-rose-500 to-red-500",
+      glowColor: "rgba(244, 63, 94, 0.15)",
+      imageColor: "from-rose-950 to-red-950",
+    },
+    {
+      icon: Lightbulb,
+      title: "Skill Development",
+      description: "Employability workshops covering communication skills, IT literacy, office software administration, and professional conduct.",
+      accent: "from-amber-500 to-orange-500",
+      glowColor: "rgba(245, 158, 11, 0.15)",
+      imageColor: "from-amber-950 to-orange-950",
+    },
+    {
+      icon: MonitorCog,
+      title: "Technology Solutions",
+      description: "Custom web development, dashboard builds, API integrations, CRM setups, and workflows automation.",
+      accent: "from-cyan-500 to-blue-500",
+      glowColor: "rgba(6, 182, 212, 0.15)",
+      imageColor: "from-cyan-950 to-blue-950",
+    },
+    {
+      icon: Building2,
+      title: "Institutional Development",
+      description: "Accreditation consulting, promotional strategy blueprints, digital tool implementation, and structural audits.",
+      accent: "from-emerald-500 to-teal-500",
+      glowColor: "rgba(16, 185, 129, 0.15)",
+      imageColor: "from-emerald-950 to-teal-950",
+    },
+    {
+      icon: Rocket,
+      title: "Business Consulting",
+      description: "Market entry analysis, corporate expansion advice, pricing strategies, branding audits, and launch plans.",
+      accent: "from-teal-500 to-indigo-500",
+      glowColor: "rgba(20, 184, 166, 0.15)",
+      imageColor: "from-teal-950 to-indigo-950",
+    },
+  ];
+
   return (
-    <section className="relative overflow-hidden bg-gradient-to-br from-slate-50 via-white to-blue-50 py-24">
-      {/* Animated Background Elements */}
-      <div className="absolute inset-0 overflow-hidden pointer-events-none">
-        <div className="absolute top-20 left-10 w-80 h-80 rounded-full bg-purple-200/30 blur-3xl animate-pulse" />
-        <div className="absolute bottom-10 right-10 w-80 h-80 rounded-full bg-blue-200/30 blur-3xl animate-pulse delay-1000" />
-        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[500px] rounded-full bg-indigo-100/20 blur-3xl" />
-        
-        {/* Floating Particles */}
-       {floatingElements.map((item, i) => (
-  <motion.div
-    key={i}
-    animate={{
-      y: [-20, 20, -20],
-    }}
-    transition={{
-      duration: item.duration,
-      repeat: Infinity,
-      ease: "easeInOut",
-      delay: item.delay,
-    }}
-  />
-))}
-      </div>
+    <section className="relative overflow-hidden bg-white py-24">
+      {/* Background patterns */}
+      <div className="absolute inset-0 bg-grid-pattern opacity-5 pointer-events-none" />
+
+      {/* Glow overlays */}
+      <div className="absolute top-1/4 left-1/2 -translate-x-1/2 w-96 h-96 bg-blue-500/10 rounded-full blur-[120px] pointer-events-none" />
+      <div className="absolute bottom-1/4 right-10 w-96 h-96 bg-cyan-500/10 rounded-full blur-[120px] pointer-events-none" />
 
       <div className="relative mx-auto max-w-7xl px-6">
+        
         {/* Section Header */}
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6 }}
-          viewport={{ once: true }}
-          className="mx-auto mb-16 max-w-3xl text-center"
-        >
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-purple-100 border border-purple-200 mb-4">
-            <span className="text-xs font-semibold uppercase tracking-wider text-purple-700">
-              What We Offer
+        <div className="max-w-3xl mx-auto text-center mb-16 space-y-4">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-50 border border-blue-200">
+            <Sparkles className="w-3.5 h-3.5 text-[#0A66C2]" />
+            <span className="text-xs font-bold uppercase tracking-wider text-[#0A66C2]">
+              Corporate Offerings
             </span>
           </div>
 
-          <h2 className="text-4xl font-extrabold leading-tight text-slate-900 md:text-5xl">
-            Complete Business Support
-            <span className="block bg-gradient-to-r from-purple-600 via-blue-600 to-cyan-600 bg-clip-text text-transparent mt-2">
+          <h2 className="text-3xl md:text-4xl lg:text-5xl font-extrabold tracking-tight leading-tight text-slate-900">
+            Integrated Business Services
+            <span className="block bg-gradient-to-r from-[#0A66C2] via-[#2563EB] to-[#38BDF8] bg-clip-text text-transparent mt-1.5">
               Under One Platform
             </span>
           </h2>
 
-          <p className="mt-5 text-lg leading-relaxed text-slate-600">
-            We provide integrated professional services for institutions,
-            businesses, healthcare organizations, NGOs and development projects.
+          <p className="text-slate-600 text-sm md:text-base leading-relaxed font-light">
+            RAINBOWAPR SERVICES delivers strategic, technology-driven, and fully-compliant operational support 
+            designed to align with corporate and institutional objectives.
           </p>
-        </motion.div>
+        </div>
 
         {/* Services Grid */}
-        <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-4">
-          {services.map((service, index) => (
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+          {services.map((service, idx) => (
             <motion.div
-              key={service.title}
-              initial={{ opacity: 0, y: 35 }}
+              key={idx}
+              initial={{ opacity: 0, y: 30 }}
               whileInView={{ opacity: 1, y: 0 }}
-              transition={{
-                duration: 0.5,
-                delay: index * 0.08,
-              }}
+              transition={{ duration: 0.5, delay: idx * 0.06 }}
               viewport={{ once: true }}
-              whileHover={{ y: -6 }}
-              className="group relative overflow-hidden rounded-2xl bg-white border border-slate-200 shadow-sm hover:shadow-xl transition-all duration-300"
+              whileHover={{ 
+                y: -6,
+                boxShadow: `0 12px 30px -10px ${service.glowColor}`,
+              }}
+              className="group relative overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-lg hover:shadow-2xl transition-all p-6 flex flex-col justify-between transition-all duration-300 hover:border-[#0A66C2]"
             >
-              {/* Hover Gradient Background */}
-              <div
-                className={`absolute inset-0 opacity-0 group-hover:opacity-5 transition duration-500 bg-gradient-to-br ${service.color}`}
-              />
-
-              {/* Service Image */}
-              <div className="relative h-44 w-full overflow-hidden bg-gradient-to-br from-slate-100 to-slate-200">
-                <div className="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent z-10" />
-                {/* Fallback colored background if image not available */}
-                <div className={`absolute inset-0 bg-gradient-to-br ${service.lightColor} opacity-50`} />
-                <Image
-                  src={service.image}
-                  alt={service.imageAlt}
-                  fill
-                  className="object-cover transition-transform duration-500 group-hover:scale-105"
-                  onError={(e) => {
-                    // Fallback: hide image and show icon instead
-                    const target = e.target as HTMLImageElement;
-                    target.style.display = 'none';
-                    const parent = target.parentElement;
-                    if (parent) {
-                      const fallback = document.createElement('div');
-                      fallback.className = `absolute inset-0 flex items-center justify-center bg-gradient-to-br ${service.lightColor}`;
-                      const icon = document.createElement('div');
-                      icon.className = `p-4 rounded-2xl bg-white/80 shadow-lg`;
-                      parent.appendChild(fallback);
-                      fallback.appendChild(icon);
-                    }
-                  }}
-                />
-                {/* Icon Overlay */}
-                <div className="absolute bottom-3 left-3 z-20">
-                  <div className={`p-2 rounded-xl bg-white/90 backdrop-blur-sm shadow-md`}>
-                    <service.icon size={20} className={`bg-gradient-to-br ${service.color} bg-clip-text text-transparent`} style={{ color: service.color.split(' ')[1] }} />
+              {/* Neon border decoration */}
+              <div className={`absolute top-0 left-0 right-0 h-1 bg-gradient-to-r ${service.accent} opacity-80`} />
+              
+              <div className="space-y-4">
+                {/* Visual placeholder - modern gradient layout */}
+                <div className={`relative h-36 w-full rounded-xl overflow-hidden bg-gradient-to-br ${service.imageColor} border border-slate-200 flex items-center justify-center group-hover:scale-[1.02] transition-transform duration-500`}>
+                  <div className="absolute inset-0 bg-grid-pattern opacity-10" />
+                  
+                  {/* Decorative ambient nodes */}
+                  <div className="absolute h-12 w-12 rounded-full bg-white/5 blur-md" />
+                  
+                  <div className={`relative p-3.5 rounded-2xl bg-slate-950/80 border border-slate-800 text-white shadow-xl flex items-center justify-center`}>
+                    <service.icon className="h-6 w-6 text-[#0A66C2] group-hover:scale-110 transition-transform" />
                   </div>
+                </div>
+
+                <div className="space-y-2">
+                  <h3 className="text-base font-extrabold text-slate-900 text-slate-600 transition-colors">
+                    {service.title}
+                  </h3>
+                  <p className="text-xs text-slate-600 leading-relaxed font-light line-clamp-3">
+                    {service.description}
+                  </p>
                 </div>
               </div>
 
-              {/* Content */}
-              <div className="p-5">
-                <h3 className="text-lg font-bold text-slate-800">
-                  {service.title}
-                </h3>
-
-                <p className="mt-2 text-sm leading-relaxed text-slate-500 line-clamp-3">
-                  {service.description}
-                </p>
-
-                <motion.div
-                  whileHover={{ x: 4 }}
-                  className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold"
-                  style={{ color: service.color.split(' ')[1]?.replace('from-', '').replace(/-500/g, '-600') }}
-                >
-                  Learn More
-                  <ArrowRight size={14} className="transition-transform group-hover:translate-x-1" />
-                </motion.div>
+              {/* Bottom Action button */}
+              <div className="pt-4 border-t border-slate-200 mt-4 flex items-center justify-between">
+                <Link href="/services" className="inline-flex items-center gap-1.5 text-xs font-bold text-[#0A66C2] group-hover:text-[#084C9E] transition-colors uppercase tracking-wider">
+                  Details
+                  <ArrowRight size={13} className="transition-transform group-hover:translate-x-1" />
+                </Link>
+                <Sparkles className="h-3 w-3 text-slate-700 opacity-0 group-hover:opacity-100 transition-opacity" />
               </div>
 
-              {/* Bottom Gradient Border */}
-              <div className={`absolute bottom-0 left-0 right-0 h-0.5 bg-gradient-to-r ${service.color} transform scale-x-0 group-hover:scale-x-100 transition-transform duration-300 origin-left`} />
             </motion.div>
           ))}
         </div>
 
         {/* View All Services CTA */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.6, duration: 0.5 }}
-          viewport={{ once: true }}
-          className="mt-12 text-center"
-        >
-          <motion.a
-            href="/services"
-            whileHover={{ scale: 1.03 }}
-            whileTap={{ scale: 0.98 }}
-            className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-purple-600 to-blue-600 px-7 py-3.5 font-semibold text-white shadow-md shadow-purple-200 transition-all duration-300 hover:shadow-lg hover:shadow-purple-300"
-          >
-            View All Services
-            <ArrowRight size={18} className="transition-transform group-hover:translate-x-1" />
-          </motion.a>
-        </motion.div>
+        <div className="mt-16 text-center">
+          <Link href="/services">
+            <motion.button
+              whileHover={{ scale: 1.03, boxShadow: "0 0 25px rgba(99, 102, 241, 0.3)" }}
+              whileTap={{ scale: 0.98 }}
+              className="inline-flex items-center gap-2 rounded-full bg-[#0A66C2] hover:bg-[#084C9E] px-8 py-3.5 font-bold text-sm text-white shadow-xl shadow-blue-300 cursor-pointer"
+            >
+              View Detailed Service Directory
+              <ArrowRight size={16} />
+            </motion.button>
+          </Link>
+        </div>
+
       </div>
     </section>
   );

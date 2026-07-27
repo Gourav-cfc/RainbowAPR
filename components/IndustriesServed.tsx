@@ -1,6 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
+import Link from "next/link";
 import {
   Building2,
   GraduationCap,
@@ -12,147 +13,145 @@ import {
   Landmark,
   ArrowRight,
   Briefcase,
+  Sparkles,
 } from "lucide-react";
 
-const industries = [
-  {
-    icon: GraduationCap,
-    title: "Education",
-    description: "Colleges, coaching institutes, technical institutes, training centers, and skill development academies.",
-    color: "from-blue-500 to-cyan-500",
-    lightColor: "from-blue-100 to-cyan-100",
-    iconColor: "text-blue-600",
-  },
-  {
-    icon: HeartPulse,
-    title: "Healthcare",
-    description: "Hospitals, clinics, healthcare projects, medical support organizations, and wellness centers.",
-    color: "from-red-500 to-pink-500",
-    lightColor: "from-red-100 to-pink-100",
-    iconColor: "text-red-600",
-  },
-  {
-    icon: Building2,
-    title: "Corporate",
-    description: "Small businesses, startups, service organizations, and established enterprises.",
-    color: "from-purple-500 to-indigo-500",
-    lightColor: "from-purple-100 to-indigo-100",
-    iconColor: "text-purple-600",
-  },
-  {
-    icon: HandHelping,
-    title: "Social Sector",
-    description: "NGOs, non-profits, rural development projects, and welfare organizations.",
-    color: "from-orange-500 to-amber-500",
-    lightColor: "from-orange-100 to-amber-100",
-    iconColor: "text-orange-600",
-  },
-  {
-    icon: Globe2,
-    title: "Digital Business",
-    description: "Online businesses, e-commerce platforms, educational portals, and lead generation agencies.",
-    color: "from-emerald-500 to-teal-500",
-    lightColor: "from-emerald-100 to-teal-100",
-    iconColor: "text-emerald-600",
-  },
-  {
-    icon: Users,
-    title: "Staffing & HR",
-    description: "Recruitment agencies, staffing firms, and human resource consulting organizations.",
-    color: "from-sky-500 to-blue-600",
-    lightColor: "from-sky-100 to-blue-100",
-    iconColor: "text-sky-600",
-  },
-  {
-    icon: Factory,
-    title: "Manufacturing",
-    description: "Industrial units, production facilities, and manufacturing enterprises.",
-    color: "from-slate-500 to-gray-500",
-    lightColor: "from-slate-100 to-gray-100",
-    iconColor: "text-slate-600",
-  },
-  {
-    icon: Landmark,
-    title: "Government",
-    description: "Government departments, public sector undertakings, and development projects.",
-    color: "from-indigo-500 to-purple-500",
-    lightColor: "from-indigo-100 to-purple-100",
-    iconColor: "text-indigo-600",
-  },
-];
-
 export default function IndustriesServed() {
+  const industries = [
+    {
+      icon: GraduationCap,
+      title: "Education",
+      description: "Colleges, schools, coaching institutes, technical institutes, training centers, and skill academies.",
+      accent: "group-hover:text-blue-500 group-hover:border-blue-100 bg-blue-50/50 text-blue-600 border-blue-100/40",
+    },
+    {
+      icon: HeartPulse,
+      title: "Healthcare",
+      description: "Hospitals, medical laboratories, healthcare research projects, and patient care operations.",
+      accent: "group-hover:text-rose-500 group-hover:border-rose-100 bg-rose-50/50 text-rose-600 border-rose-100/40",
+    },
+    {
+      icon: Building2,
+      title: "Corporate Sector",
+      description: "Small businesses, fast-growing startups, technology firms, and established companies.",
+      accent: "group-hover:text-purple-500 group-hover:border-purple-100 bg-purple-50/50 text-purple-600 border-purple-100/40",
+    },
+    {
+      icon: HandHelping,
+      title: "Social Sector",
+      description: "NGOs, trusts, foundations, corporate social responsibility projects, and welfare bodies.",
+      accent: "group-hover:text-amber-500 group-hover:border-amber-100 bg-amber-50/50 text-amber-600 border-amber-100/40",
+    },
+    {
+      icon: Globe2,
+      title: "Digital Business",
+      description: "E-commerce portals, online platforms, software-as-a-service (SaaS) units, and agencies.",
+      accent: "group-hover:text-indigo-500 group-hover:border-indigo-100 bg-indigo-50/50 text-indigo-600 border-indigo-100/40",
+    },
+    {
+      icon: Users,
+      title: "Staffing & HR",
+      description: "Recruitment firms, human resource teams, training academies, and placement agencies.",
+      accent: "group-hover:text-emerald-500 group-hover:border-emerald-100 bg-emerald-50/50 text-emerald-600 border-emerald-100/40",
+    },
+    {
+      icon: Factory,
+      title: "Manufacturing",
+      description: "Production plants, fabrication units, assembly setups, and raw material processing centers.",
+      accent: "group-hover:text-slate-650 group-hover:border-slate-200 bg-slate-50/50 text-slate-600 border-slate-200/40",
+    },
+    {
+      icon: Landmark,
+      title: "Government & PSU",
+      description: "Public departments, administrative operations, municipal offices, and developmental programs.",
+      accent: "group-hover:text-pink-500 group-hover:border-pink-100 bg-pink-50/50 text-pink-600 border-pink-100/40",
+    },
+  ];
+
   return (
-    <section className="py-16 bg-white">
-      <div className="mx-auto max-w-7xl px-6">
-        {/* Section Header - Simplified */}
-        <div className="mb-10">
-          <div className="flex items-center gap-2 mb-3">
-            <div className="h-6 w-1 rounded-full bg-blue-600" />
-            <span className="text-sm font-semibold uppercase tracking-wide text-blue-700">
-              Industries We Serve
-            </span>
+    <section className="relative py-24 bg-white overflow-hidden">
+      
+      {/* Decorative details */}
+      <div className="absolute inset-0 bg-grid-pattern opacity-[0.25] pointer-events-none" />
+
+      <div className="relative mx-auto max-w-7xl px-6">
+        
+        {/* Section Header */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-end mb-16">
+          <div className="lg:col-span-7 space-y-4">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-50 border border-indigo-100">
+              <Sparkles className="w-3.5 h-3.5 text-indigo-600" />
+              <span className="text-xs font-bold text-indigo-700 tracking-wider uppercase">Market Segments</span>
+            </div>
+            
+            <h2 className="text-3xl md:text-4xl lg:text-5xl font-extrabold text-slate-900 tracking-tight leading-none">
+              Customized Support Across
+              <span className="block bg-gradient-to-r from-indigo-600 via-purple-600 to-pink-600 bg-clip-text text-transparent mt-2">
+                Diverse Industry Sectors
+              </span>
+            </h2>
           </div>
-          
-          <h2 className="text-3xl font-bold text-slate-900 md:text-4xl">
-            Comprehensive Solutions For
-            <span className="block text-blue-600 mt-1">
-              Diverse Industry Sectors
-            </span>
-          </h2>
-          
-          <p className="mt-3 text-slate-600 max-w-2xl">
-            We understand the unique challenges of different industries. Our tailored solutions
-            help organizations across sectors achieve their goals efficiently.
-          </p>
+          <div className="lg:col-span-5">
+            <p className="text-slate-600 text-sm md:text-base leading-relaxed font-light">
+              Every industry operates under distinct structures. RAINBOWAPR SERVICES structures its staffing, 
+              marketing, and tech solutions to match the exact compliance parameters of each segment.
+            </p>
+          </div>
         </div>
 
-        {/* Industries Grid - Clean Card Layout */}
-        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {industries.map((industry, index) => (
+        {/* Industries Grid */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          {industries.map((industry, idx) => (
             <motion.div
-              key={industry.title}
+              key={idx}
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
-              transition={{
-                duration: 0.4,
-                delay: index * 0.05,
-              }}
+              transition={{ duration: 0.4, delay: idx * 0.05 }}
               viewport={{ once: true }}
-              whileHover={{ y: -3 }}
-              className="group rounded-xl border border-slate-200 bg-white p-5 shadow-sm transition-all duration-300 hover:shadow-md"
+              whileHover={{ y: -5 }}
+              className="group relative overflow-hidden rounded-2xl border border-slate-200/80 bg-white p-6 shadow-sm hover:shadow-md transition-all duration-300 hover:border-indigo-500/40"
             >
-              {/* Icon */}
-              <div className={`mb-3 flex h-10 w-10 items-center justify-center rounded-lg bg-gradient-to-br ${industry.lightColor}`}>
-                <industry.icon size={18} className={industry.iconColor} />
-              </div>
+              <div className="space-y-4">
+                
+                {/* Icon box */}
+                <div className={`inline-flex h-11 w-11 items-center justify-center rounded-xl border transition-colors duration-300 ${industry.accent.split(' ').slice(2).join(' ')} ${industry.accent.split(' ').slice(0, 2).join(' ')}`}>
+                  <industry.icon className="h-5 w-5" />
+                </div>
 
-              {/* Title */}
-              <h3 className="text-base font-bold text-slate-800">
-                {industry.title}
-              </h3>
+                <div className="space-y-1.5">
+                  <h3 className="text-base font-extrabold text-slate-900 group-hover:text-indigo-600 transition-colors">
+                    {industry.title}
+                  </h3>
+                  <p className="text-xs text-slate-500 leading-relaxed font-light line-clamp-3">
+                    {industry.description}
+                  </p>
+                </div>
 
-              {/* Description */}
-              <p className="mt-1 text-xs leading-relaxed text-slate-500 line-clamp-2">
-                {industry.description}
-              </p>
+                {/* Inline link */}
+                <div className="pt-2 flex items-center gap-1.5 text-xs font-bold text-indigo-600 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                  <span>Learn Solutions</span>
+                  <ArrowRight size={12} className="transition-transform group-hover:translate-x-1" />
+                </div>
 
-              {/* Learn More Link */}
-              <div className="mt-3 flex items-center gap-1 text-xs font-medium text-blue-600 opacity-0 transition-opacity duration-300 group-hover:opacity-100">
-                Learn More
-                <ArrowRight size={12} />
               </div>
             </motion.div>
           ))}
         </div>
 
-        {/* Bottom Note - Simple */}
-        <div className="mt-8 text-center">
-          <p className="text-sm text-slate-500">
-            <Briefcase className="inline h-3.5 w-3.5 mr-1" />
-            Serving 150+ organizations across 8+ industry verticals
-          </p>
-        </div>
+        {/* Bottom Banner */}
+        <motion.div
+          initial={{ opacity: 0, y: 15 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.4, duration: 0.5 }}
+          viewport={{ once: true }}
+          className="mt-14 p-4 rounded-2xl bg-slate-50 border border-slate-200/80 text-center flex items-center justify-center gap-2"
+        >
+          <Briefcase className="h-4 w-4 text-indigo-600" />
+          <span className="text-xs text-slate-600 font-medium">
+            Active service delivery deployed for <span className="text-slate-900 font-bold">150+ organizations</span> across 8+ vertical categories.
+          </span>
+        </motion.div>
+
       </div>
     </section>
   );

@@ -10,138 +10,124 @@ import {
   GraduationCap,
   TrendingUp,
   Briefcase,
+  CheckCircle,
 } from "lucide-react";
 
-const missionPoints = [
-  { icon: Users, text: "Provide quality manpower services" },
-  { icon: GraduationCap, text: "Support educational growth" },
-  { icon: TrendingUp, text: "Empower organizations through digital marketing" },
-  { icon: Briefcase, text: "Create employment opportunities" },
-];
-
 export default function VisionMission() {
+  const missionPoints = [
+    { icon: Users, text: "Provide compliant, high-quality recruitment & staffing support." },
+    { icon: GraduationCap, text: "Build brand value and promote quality enrollment for education institutions." },
+    { icon: TrendingUp, text: "Equip organizations with web systems & lead-acquisition marketing." },
+    { icon: Briefcase, text: "Create career pathways and skills training for regional youth." },
+  ];
+
   return (
-    <section className="py-20 bg-gradient-to-br from-slate-50 via-white to-blue-50">
+    <section className="relative py-24 bg-slate-50 bg-grid-pattern border-y border-slate-200/60">
       <div className="mx-auto max-w-7xl px-6">
+        
         {/* Section Header */}
-        <div className="mb-12 text-center">
-          <div className="flex items-center justify-center gap-2 mb-3">
-            <div className="h-px w-8 bg-blue-300" />
-            <span className="text-xs font-semibold uppercase tracking-wide text-blue-700">
-              Our Guiding Principles
+        <div className="mb-16 text-center space-y-4">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-50 border border-indigo-100">
+            <Sparkles className="h-3.5 w-3.5 text-indigo-600" />
+            <span className="text-xs font-bold uppercase tracking-wider text-indigo-700">
+              Guiding Directives
             </span>
-            <div className="h-px w-8 bg-blue-300" />
           </div>
           
-          <h2 className="text-3xl font-bold text-slate-900 md:text-4xl">
-            Vision & Mission
+          <h2 className="text-3xl md:text-4xl font-extrabold text-slate-900 tracking-tight">
+            Corporate Vision & Mission
           </h2>
           
-          <p className="mt-2 text-slate-500 max-w-2xl mx-auto text-sm">
-            Driving our organization forward with clear purpose and direction
+          <p className="text-slate-550 max-w-2xl mx-auto text-sm md:text-base font-light">
+            Aligning our operations with long-term strategy and clear values
           </p>
         </div>
 
         {/* Two Column Layout */}
-        <div className="grid gap-6 md:grid-cols-2">
-          {/* Vision Card */}
+        <div className="grid gap-8 md:grid-cols-2 items-stretch">
+          
+          {/* Vision Card: Dark Slate/Indigo Theme */}
           <motion.div
             initial={{ opacity: 0, x: -30 }}
             whileInView={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.5, ease: "easeOut" }}
+            transition={{ duration: 0.6, ease: "easeOut" }}
             viewport={{ once: true }}
-            whileHover={{ y: -4 }}
-            className="group relative overflow-hidden rounded-2xl bg-white p-8 shadow-md transition-all duration-300 hover:shadow-xl"
+            whileHover={{ y: -5 }}
+            className="group relative overflow-hidden rounded-3xl bg-slate-950 border border-slate-900 p-8 shadow-xl flex flex-col justify-between"
           >
-            {/* Decorative Top Border */}
-            <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-purple-500 via-blue-500 to-cyan-500" />
+            {/* Top accent glow line */}
+            <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-indigo-500 via-purple-500 to-pink-500" />
             
-            {/* Icon */}
-            <div className="mb-5 flex h-14 w-14 items-center justify-center rounded-xl bg-gradient-to-br from-purple-100 to-indigo-100">
-              <Eye className="h-7 w-7 text-purple-600" />
+            <div className="space-y-6">
+              {/* Icon Box */}
+              <div className="inline-flex h-14 w-14 items-center justify-center rounded-2xl bg-indigo-500/10 border border-indigo-500/20 text-indigo-400">
+                <Eye className="h-7 w-7" />
+              </div>
+              
+              <div className="space-y-3">
+                <h3 className="text-2xl font-extrabold text-white">
+                  Our <span className="bg-gradient-to-r from-indigo-400 to-purple-400 bg-clip-text text-transparent">Vision</span>
+                </h3>
+                
+                <p className="text-slate-300 text-sm md:text-base leading-relaxed font-light">
+                  To establish RAINBOWAPR SERVICES as India&apos;s leading professional service firm, recognized 
+                  for compliant manpower deployment, educational marketing systems, technology integration, 
+                  and sustainable corporate support services nationwide.
+                </p>
+              </div>
             </div>
             
-            {/* Title */}
-            <h3 className="text-2xl font-bold text-slate-800">
-              Our <span className="text-purple-600">Vision</span>
-            </h3>
-            
-            {/* Description */}
-            <p className="mt-3 text-base leading-relaxed text-slate-600">
-              To become a leading professional service organization in India, delivering 
-              innovative business solutions, workforce management services, educational 
-              support, digital transformation, and social development initiatives.
-            </p>
-            
-            {/* Decorative Element */}
-            <div className="absolute bottom-4 right-4 opacity-5 group-hover:opacity-10 transition-opacity">
-              <Eye className="h-20 w-20" />
+            {/* Large Decorative Icon Background */}
+            <div className="absolute -bottom-6 -right-6 opacity-[0.02] group-hover:opacity-[0.05] transition-opacity pointer-events-none">
+              <Eye className="h-32 w-32 text-white" />
             </div>
           </motion.div>
 
-          {/* Mission Card */}
+          {/* Mission Card: White/Purple Theme */}
           <motion.div
             initial={{ opacity: 0, x: 30 }}
             whileInView={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.5, ease: "easeOut" }}
+            transition={{ duration: 0.6, ease: "easeOut" }}
             viewport={{ once: true }}
-            whileHover={{ y: -4 }}
-            className="group relative overflow-hidden rounded-2xl bg-white p-8 shadow-md transition-all duration-300 hover:shadow-xl"
+            whileHover={{ y: -5 }}
+            className="group relative overflow-hidden rounded-3xl bg-white border border-slate-200 p-8 shadow-xl flex flex-col justify-between"
           >
-            {/* Decorative Top Border */}
-            <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-orange-500 via-red-500 to-pink-500" />
+            {/* Top accent glow line */}
+            <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-purple-500 via-pink-500 to-rose-500" />
             
-            {/* Icon */}
-            <div className="mb-5 flex h-14 w-14 items-center justify-center rounded-xl bg-gradient-to-br from-orange-100 to-red-100">
-              <Target className="h-7 w-7 text-orange-600" />
+            <div className="space-y-6">
+              {/* Icon Box */}
+              <div className="inline-flex h-14 w-14 items-center justify-center rounded-2xl bg-purple-50 border border-purple-100 text-purple-600">
+                <Target className="h-7 w-7" />
+              </div>
+              
+              <div className="space-y-4">
+                <h3 className="text-2xl font-extrabold text-slate-900">
+                  Our <span className="bg-gradient-to-r from-purple-600 to-pink-600 bg-clip-text text-transparent">Mission</span>
+                </h3>
+                
+                {/* Mission Points List */}
+                <div className="space-y-3">
+                  {missionPoints.map((point, idx) => (
+                    <div key={idx} className="flex items-start gap-3">
+                      <div className="mt-1 flex h-4.5 w-4.5 shrink-0 items-center justify-center rounded-full bg-emerald-50 text-emerald-600 border border-emerald-100">
+                        <CheckCircle className="h-3 w-3" />
+                      </div>
+                      <span className="text-xs md:text-sm text-slate-650 font-light leading-snug">{point.text}</span>
+                    </div>
+                  ))}
+                </div>
+              </div>
             </div>
             
-            {/* Title */}
-            <h3 className="text-2xl font-bold text-slate-800">
-              Our <span className="text-orange-600">Mission</span>
-            </h3>
-            
-            {/* Mission Points List */}
-            <div className="mt-4 space-y-3">
-              {missionPoints.map((point, index) => (
-                <motion.div
-                  key={index}
-                  initial={{ opacity: 0, x: 10 }}
-                  whileInView={{ opacity: 1, x: 0 }}
-                  transition={{ delay: index * 0.1, duration: 0.3 }}
-                  viewport={{ once: true }}
-                  className="flex items-start gap-3"
-                >
-                  <div className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-orange-100">
-                    <ChevronRight className="h-3 w-3 text-orange-600" />
-                  </div>
-                  <span className="text-sm text-slate-600">{point.text}</span>
-                </motion.div>
-              ))}
-            </div>
-            
-            {/* Decorative Element */}
-            <div className="absolute bottom-4 right-4 opacity-5 group-hover:opacity-10 transition-opacity">
-              <Target className="h-20 w-20" />
+            {/* Large Decorative Icon Background */}
+            <div className="absolute -bottom-6 -right-6 opacity-[0.02] group-hover:opacity-[0.05] transition-opacity pointer-events-none">
+              <Target className="h-32 w-32 text-slate-900" />
             </div>
           </motion.div>
+
         </div>
 
-        {/* Bottom Quote */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.3, duration: 0.5 }}
-          viewport={{ once: true }}
-          className="mt-8 text-center"
-        >
-          <div className="inline-flex items-center gap-2 rounded-full bg-white px-4 py-2 shadow-sm border border-slate-200">
-            <Sparkles className="h-3.5 w-3.5 text-blue-500" />
-            <span className="text-xs text-slate-600">
-              Committed to excellence since 2020
-            </span>
-          </div>
-        </motion.div>
       </div>
     </section>
   );
